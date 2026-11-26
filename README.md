@@ -59,7 +59,7 @@ Authentication uses PHP sessions, password hashes, role checks and CSRF tokens. 
 
 ## Database design
 
-`database/schema.sql` creates the `water_bill_management` database and its four primary entities. It includes supporting columns and constraints needed for account linking, bill generation and record history.
+`database/schema.sql` creates the four primary entities in the currently selected database. Create the database first, then select it before importing the schema. The schema includes supporting columns and constraints needed for account linking, bill generation and record history.
 
 | Entity | Purpose and relationships |
 |---|---|
