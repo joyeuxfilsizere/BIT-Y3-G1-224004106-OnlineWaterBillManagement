@@ -13,17 +13,28 @@
 
 require_once __DIR__ . '/config.php';
 
-// Read deployment-specific credentials from the environment. The
-// fallbacks are only for a default local XAMPP installation.
-$dbHost = getenv('DB_HOST');
-$dbName = getenv('DB_NAME');
-$dbUser = getenv('DB_USER');
-$dbPass = getenv('DB_PASS');
+// Environment variables override the ignored host-specific local config.
+$databaseSetting = static function (string $name, string $fallback): string {
+    $environmentValue = getenv($name);
+    if ($environmentValue !== false) {
+        return $environmentValue;
+    }
 
-define('DB_HOST', $dbHost !== false ? $dbHost : '127.0.0.1');
-define('DB_NAME', $dbName !== false ? $dbName : 'water_bill_management');
-define('DB_USER', $dbUser !== false ? $dbUser : 'root');
-define('DB_PASS', $dbPass !== false ? $dbPass : '');
+    if (array_key_exists($name, APP_LOCAL_CONFIG)) {
+        if (!is_string(APP_LOCAL_CONFIG[$name])) {
+            throw new UnexpectedValueException($name . ' must be a string.');
+        }
+
+        return APP_LOCAL_CONFIG[$name];
+    }
+
+    return $fallback;
+};
+
+define('DB_HOST', $databaseSetting('DB_HOST', '127.0.0.1'));
+define('DB_NAME', $databaseSetting('DB_NAME', 'water_bill_management'));
+define('DB_USER', $databaseSetting('DB_USER', 'root'));
+define('DB_PASS', $databaseSetting('DB_PASS', ''));
 define('DB_CHARSET', 'utf8mb4');
 
 // DSN = Data Source Name. It tells PDO where the database is.

@@ -15,6 +15,18 @@
 define('APP_NAME', 'AquaFlow Water Billing');
 define('APP_SHORT_NAME', 'AquaFlow');
 
+// Keep host-specific settings in config/local.php, which is ignored by Git.
+$localConfigFile = __DIR__ . DIRECTORY_SEPARATOR . 'local.php';
+$localConfig = [];
+if (is_file($localConfigFile)) {
+    $loadedConfig = require $localConfigFile;
+    if (!is_array($loadedConfig)) {
+        throw new RuntimeException('config/local.php must return an array.');
+    }
+    $localConfig = $loadedConfig;
+}
+define('APP_LOCAL_CONFIG', $localConfig);
+
 /**
  * BASE_URL is the folder name of the project inside htdocs.
  * Our project is in C:\xampp\htdocs\waterBill, so the browser URL is
@@ -22,7 +34,14 @@ define('APP_SHORT_NAME', 'AquaFlow');
  *
  * If you rename the project folder, change this one value.
  */
-define('BASE_URL', '/waterBill');
+$baseUrl = getenv('BASE_URL');
+if ($baseUrl === false) {
+    $baseUrl = $localConfig['BASE_URL'] ?? '/waterBill';
+}
+if (!is_string($baseUrl) || ($baseUrl !== '' && $baseUrl[0] !== '/')) {
+    throw new RuntimeException('BASE_URL must be an empty string or a path starting with /.');
+}
+define('BASE_URL', rtrim($baseUrl, '/'));
 
 /**
  * BASE_PATH is the full folder path on the computer.
@@ -42,9 +61,20 @@ define('CURRENCY', 'RWF');
 
 // ---------- Development settings ----------
 $debugSetting = getenv('APP_DEBUG');
+if ($debugSetting === false) {
+    $debugSetting = $localConfig['APP_DEBUG'] ?? false;
+}
+$parsedDebugSetting = filter_var(
+    $debugSetting,
+    FILTER_VALIDATE_BOOLEAN,
+    FILTER_NULL_ON_FAILURE
+);
+if ($parsedDebugSetting === null) {
+    throw new RuntimeException('APP_DEBUG must be a boolean value.');
+}
 define(
     'APP_DEBUG',
-    $debugSetting !== false && filter_var($debugSetting, FILTER_VALIDATE_BOOLEAN)
+    $parsedDebugSetting
 );
 
 ini_set('display_errors', APP_DEBUG ? '1' : '0');

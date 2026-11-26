@@ -17,8 +17,6 @@
 -- do not add plaintext passwords to this file or version control.
 -- ============================================================
 
-USE water_bill_management;
-
 SET NAMES utf8mb4;
 
 -- Make the file safe to run more than once.

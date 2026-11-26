@@ -71,14 +71,13 @@ The demonstration tariff is configured in `config/config.php` as `PRICE_PER_UNIT
 
 1. Copy the project folder to `C:\xampp\htdocs\waterBill`.
 2. Start Apache and MySQL from the XAMPP Control Panel.
-3. Open phpMyAdmin at `http://localhost/phpmyadmin`.
-4. Import `database/schema.sql`.
-5. Import `database/seed.sql`.
-6. Open `http://localhost/waterBill/`.
+3. Open phpMyAdmin at `http://localhost/phpmyadmin` and create a database named `water_bill_management`.
+4. Select that database, then import `database/schema.sql` followed by `database/seed.sql`.
+5. Open `http://localhost/waterBill/`.
 
-The local XAMPP database defaults are `127.0.0.1`, database `water_bill_management`, user `root` and an empty password. For another environment, configure `DB_HOST`, `DB_NAME`, `DB_USER` and `DB_PASS` in the PHP/Apache process environment; do not put production credentials in tracked files. `APP_DEBUG` is off by default. Enable it only in a local development environment when needed.
+The local XAMPP database defaults are `127.0.0.1`, database `water_bill_management`, user `root` and an empty password. For another environment, copy `config/local.example.php` to the ignored `config/local.php` and enter the database host, name, username and password there, or configure `DB_HOST`, `DB_NAME`, `DB_USER` and `DB_PASS` in the PHP process environment. Never commit production credentials. `APP_DEBUG` is off by default; enable it only in local development.
 
-If the project folder name or URL path changes, update `BASE_URL` in `config/config.php`.
+If the project folder name or URL path changes, update `BASE_URL` in `config/local.php`. Use an empty string when the app is installed at the domain root.
 
 ### Initial demo account setup
 
@@ -92,7 +91,21 @@ Update the desired local demo account's `users.password_hash` value in phpMyAdmi
 
 **Reset warning:** `schema.sql` drops and recreates the four project tables. Importing it deletes existing project data. `seed.sql` clears and reloads sample rows. Do not re-import either file if you need to keep records entered during a demonstration.
 
-For an older database created before staff approval was added, import `database/add_staff_approval_status.sql` once. Do not re-import `schema.sql` to apply that upgrade.
+For an older database created before staff approval was added, select that database in phpMyAdmin and import `database/add_staff_approval_status.sql` once. Do not re-import `schema.sql` to apply that upgrade.
+
+## Free live-demo deployment
+
+GitHub hosts the source code, not the PHP application. For a student demo, use a free shared host that currently offers PHP 8+, MySQL/MariaDB, HTTPS and phpMyAdmin (InfinityFree is one commonly used option; verify its current signup availability and plan limits before relying on it). Free plans may have uptime, storage or resource limits and are not intended for sensitive or production data.
+
+1. Create a hosting account and a site/subdomain in the provider's control panel.
+2. Create a MySQL database and user there. Keep the provider's database host, full database name, username and password private.
+3. Open the provider's phpMyAdmin, select the newly created database, then import `database/schema.sql` and `database/seed.sql`.
+4. Upload the project files and directories into the site's document root using the provider's file manager or FTP. Preserve the `.htaccess` files.
+5. Copy `config/local.example.php` to `config/local.php` on the host. Enter the provider's database settings and set `BASE_URL` to `''` if the site is served from the domain root. Keep `APP_DEBUG` false. The private file is Git-ignored and the config directory denies direct web access on Apache hosts.
+6. Set a private password for the seeded administrator account: generate a PHP password hash locally and update that account's `users.password_hash` in the hosted database. Do not put the password or hash in GitHub or this chat.
+7. Enable HTTPS, open the public URL and test registration, sign-in, customer billing and staff/admin actions. `test_connection.php` only responds to local loopback requests, so it is intentionally not a public health-check URL.
+
+The final demo URL is assigned by the hosting provider after account and site creation; it cannot be generated from the GitHub repository URL.
 
 ## Usage
 

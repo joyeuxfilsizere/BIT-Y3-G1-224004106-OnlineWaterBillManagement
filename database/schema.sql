@@ -5,7 +5,8 @@
 -- Registration Number: 224004106
 -- Project Number: 45 - Group 1
 --
--- This file creates the database and the FOUR assigned tables:
+-- Select or create the database in phpMyAdmin, then import this file.
+-- It creates the FOUR assigned tables in the selected database:
 --   1. users
 --   2. customers
 --   3. meter_readings
@@ -17,18 +18,12 @@
 --   3. Click the "Import" tab and choose this file.
 --
 -- How to run (command line):
---   C:\xampp\mysql\bin\mysql.exe -u root -e "source C:/xampp/htdocs/waterBill/database/schema.sql"
+--   C:\xampp\mysql\bin\mysql.exe -u root water_bill_management < C:\xampp\htdocs\waterBill\database\schema.sql
 --
 -- WARNING: This file DROPS the four tables if they already exist,
 -- so it gives you a clean database every time you run it.
 -- Run it only when you are ready to reset the project data.
 -- ============================================================
-
-CREATE DATABASE IF NOT EXISTS water_bill_management
-    CHARACTER SET utf8mb4
-    COLLATE utf8mb4_unicode_ci;
-
-USE water_bill_management;
 
 SET NAMES utf8mb4;
 
