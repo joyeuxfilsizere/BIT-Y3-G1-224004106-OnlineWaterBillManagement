@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" role="img" aria-labelledby="title">
+  <title id="title">AquaFlow water drop logo</title>
+  <rect x="2" y="2" width="44" height="44" rx="14" fill="#654b70"/>
+  <path d="M24 7C20.8 12.2 12 21 12 29a12 12 0 0 0 24 0C36 21 27.2 12.2 24 7Z" fill="#fdffff"/>
+  <path d="M17 29c2.2 1.8 4.5 2.4 7 2.4s4.8-.6 7-2.4" fill="none" stroke="#8bd3d9" stroke-linecap="round" stroke-width="2.5"/>
+</svg>

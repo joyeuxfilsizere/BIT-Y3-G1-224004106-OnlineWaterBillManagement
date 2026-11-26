@@ -1,0 +1,24 @@
+# Local credentials and environment configuration
+.env
+.env.*
+!.env.example
+/config/local.php
+
+# Runtime, temporary and test output
+*.log
+*.tmp
+*.bak
+*.swp
+/.phpunit.cache/
+/test-results/
+/storage/logs/
+
+# Dependencies (none are required by the current project)
+/vendor/
+/node_modules/
+
+# Editors and operating systems
+/.idea/
+/.vscode/
+.DS_Store
+Thumbs.db
