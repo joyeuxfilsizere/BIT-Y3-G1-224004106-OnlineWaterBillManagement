@@ -1,10 +1,15 @@
 # Online Water Bill Management System
 
 **Application brand:** AquaFlow
+
 **Student:** IZERE JOYEUX FILS
+
 **Registration number:** 224004106
+
 **Programme:** BIT, Year 3, Group G1
+
 **Academic year:** Year 3
+
 **Project title:** Online Water Bill Management System
 
 ## Project description
