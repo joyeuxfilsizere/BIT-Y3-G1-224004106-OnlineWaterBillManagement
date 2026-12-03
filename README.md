@@ -32,7 +32,31 @@ This PHP/MySQL application helps manage water customer records, meter readings a
 - HTML, CSS and vanilla JavaScript
 - XAMPP for local development
 
-The application has no Composer, npm or other third-party runtime dependencies.
+The application has no required Composer, npm or other third-party runtime dependencies. A `composer.json` file declares the `App\` PSR-4 namespace. `src/bootstrap.php` loads `vendor/autoload.php` when it exists and otherwise registers a small built-in autoloader, so Composer is optional.
+
+## Project structure
+
+The application follows the layered structure introduced in the course notes. Browser URLs are unchanged: Apache rewrites each legacy URL through the root `.htaccess` file into the single front controller.
+
+```text
+public/                Browser-facing files
+  index.php            Front controller for pages, JSON search, logout and setup
+  assets/              CSS, JavaScript and images (served as /waterBill/assets/...)
+src/
+  bootstrap.php        Autoloading, configuration, helpers and error handling
+  Controllers/         Page controllers and the JSON search API controller
+  Models/              PDO-backed data access classes
+  Services/            Validators that check request input
+  Support/             Auth, CSRF, database, flash, request/response, router, URL and view
+  Views/               Page templates and shared layouts
+config/                Application, database and optional local settings
+database/              Schema, seed data and upgrade SQL
+tests/                 Validation test runner and input-validation tests
+.htaccess              Maps existing URLs into public/index.php and blocks source paths
+composer.json          Optional PSR-4 autoload configuration for the App\ namespace
+```
+
+A request follows this path: Apache `.htaccess` → `public/index.php` → router → controller → validator/model → view. Controllers do not contain SQL or validation rules, and views receive prepared data. Security helpers such as CSRF tokens, authentication checks and escaping remain in the shared support layer.
 
 ## Main features
 
@@ -80,6 +104,8 @@ The demonstration tariff is configured in `config/config.php` as `PRICE_PER_UNIT
 4. Select that database, then import `database/schema.sql` followed by `database/seed.sql`.
 5. Open `http://localhost/waterBill/`.
 
+The repository root must remain the `waterBill` folder so the existing URLs continue to work. Apache must have `mod_rewrite` enabled and allow `.htaccess` overrides (`AllowOverride All` or at least `FileInfo`); XAMPP enables both by default. The root `.htaccess` serves pages through `public/index.php`, maps `/waterBill/assets/...` to `public/assets/...`, and denies direct access to `config`, `database`, `src`, `tests` and the course-notes folder.
+
 The local XAMPP database defaults are `127.0.0.1`, database `water_bill_management`, user `root` and an empty password. For another environment, copy `config/local.example.php` to the ignored `config/local.php` and enter the database host, name, username and password there, or configure `DB_HOST`, `DB_NAME`, `DB_USER` and `DB_PASS` in the PHP process environment. Never commit production credentials. `APP_DEBUG` is off by default; enable it only in local development.
 
 If the project folder name or URL path changes, update `BASE_URL` in `config/local.php`. Use an empty string when the app is installed at the domain root.
@@ -105,7 +131,7 @@ GitHub hosts the source code, not the PHP application. For a student demo, use a
 1. Create a hosting account and a site/subdomain in the provider's control panel.
 2. Create a MySQL database and user there. Keep the provider's database host, full database name, username and password private.
 3. Open the provider's phpMyAdmin, select the newly created database, then import `database/schema.sql` and `database/seed.sql`.
-4. Upload the project files and directories into the site's document root using the provider's file manager or FTP. Preserve the `.htaccess` files.
+4. Upload the project files and directories (`public/`, `src/`, `config/`, `database/`, `tests/`, `composer.json` and the root `.htaccess`) into the site's document root using the provider's file manager or FTP. Preserve the `.htaccess` file and the `public/` directory layout. Do not upload local notes or test credentials.
 5. Copy `config/local.example.php` to `config/local.php` on the host. Enter the provider's database settings and set `BASE_URL` to `''` if the site is served from the domain root. Keep `APP_DEBUG` false. The private file is Git-ignored and the config directory denies direct web access on Apache hosts.
 6. Set a private password for the seeded administrator account: generate a PHP password hash locally and update that account's `users.password_hash` in the hosted database. Do not put the password or hash in GitHub or this chat.
 7. Enable HTTPS, open the public URL and test registration, sign-in, customer billing and staff/admin actions. `test_connection.php` only responds to local loopback requests, so it is intentionally not a public health-check URL.
@@ -131,7 +157,7 @@ cd "C:\xampp\htdocs\waterBill"
 C:\xampp\php\php.exe tests\Run-Validation.php
 ```
 
-The suite checks PHP syntax throughout the project and runs 14 validation checks. To run only those input-validation tests:
+The suite checks PHP syntax for every PHP file in the project and runs 14 validation checks through the same service-layer validators used by the controllers. To run only those input-validation tests:
 
 ```powershell
 C:\xampp\php\php.exe tests\validation_test.php
@@ -151,6 +177,7 @@ No screenshots are currently included. Add screenshots of the landing page, role
 - The committed database configuration uses only local XAMPP fallback values and supports environment overrides.
 - `APP_DEBUG` defaults to false. Do not enable it on a public deployment.
 - Use HTTPS in production; session cookies are marked secure when HTTPS is detected.
+- Only `public/` contains browser-facing files. Configuration, application code, tests and database scripts are blocked by the root `.htaccess`; keep that file when deploying on Apache.
 - Replace local demo data and rotate all demo passwords before deployment.
 - Restrict database access to the application and use a dedicated database account on hosted environments.
 

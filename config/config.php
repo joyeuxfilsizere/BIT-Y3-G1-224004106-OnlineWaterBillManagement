@@ -107,25 +107,7 @@ if (session_status() === PHP_SESSION_NONE) {
     session_start();
 }
 
-/**
- * Small helper to build links inside the project.
- * Example: app_url('login.php') returns "/waterBill/login.php"
- * This keeps links correct even if we add the project to a subfolder.
+/*
+ * URL, view and CSS helper functions are provided by src/Support/helpers.php.
+ * Keeping them there allows the same rules to be used by controllers and views.
  */
-function app_url(string $path = ''): string
-{
-    $path = ltrim($path, '/');
-    return BASE_URL . ($path === '' ? '' : '/' . $path);
-}
-
-function app_stylesheet_url(): string
-{
-    $stylesheetPath = BASE_PATH . DIRECTORY_SEPARATOR . 'assets'
-        . DIRECTORY_SEPARATOR . 'css' . DIRECTORY_SEPARATOR . 'style.css';
-    $modifiedAt = filemtime($stylesheetPath);
-    if ($modifiedAt === false) {
-        throw new RuntimeException('Unable to determine the stylesheet version.');
-    }
-
-    return app_url('assets/css/style.css') . '?v=' . $modifiedAt;
-}

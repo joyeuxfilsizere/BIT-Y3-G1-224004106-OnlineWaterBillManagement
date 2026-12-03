@@ -1,0 +1,20 @@
+Options -Indexes
+
+# Keep the public URL structure while serving the application from public/.
+DirectoryIndex public/index.php
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # Never expose application source, configuration, tests or course notes.
+    RewriteRule ^(config|database|src|tests)(/|$) - [F,L]
+    RewriteRule ^notes($|[/\s]) - [F,L]
+    RewriteRule ^notes%20 - [F,L]
+
+    # Browser-facing files live under public/.
+    RewriteRule ^assets/(.*)$ public/assets/$1 [L]
+
+    # Everything else is handled by the front controller.
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteRule ^ public/index.php [L]
+</IfModule>

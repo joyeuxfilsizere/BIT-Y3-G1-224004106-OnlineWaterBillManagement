@@ -4,6 +4,9 @@
 !.env.example
 /config/local.php
 
+# Local course reference material (not part of the application)
+/notes for reference/
+
 # Runtime, temporary and test output
 *.log
 *.tmp

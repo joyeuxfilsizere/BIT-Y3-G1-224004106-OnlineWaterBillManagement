@@ -1,6 +1,6 @@
 <?php
 
-require_once __DIR__ . '/../includes/input_validation.php';
+require_once __DIR__ . '/../src/bootstrap.php';
 
 $passed = 0;
 

@@ -11,7 +11,7 @@ cd "C:\xampp\htdocs\waterBill"
 C:\xampp\php\php.exe tests\validation_test.php
 ```
 
-Expect `14 validation checks passed.` These tests do not need MySQL. To also check PHP syntax throughout the project, run the full validation script:
+Expect `14 validation checks passed.` These tests load `src/bootstrap.php` and exercise the service-layer validators without needing MySQL. To also check PHP syntax throughout the project, run the full validation script:
 
 ```powershell
 C:\xampp\php\php.exe tests\Run-Validation.php
@@ -32,12 +32,14 @@ Confirm the status is `200`, the page says `Database connection successful`, and
 ## Test scope
 
 - Authentication and role-based access
-- Root-level input validation helpers
+- Front-controller routing and compatibility with existing URLs
+- Service-layer input validation in `src/Services`
+- Optional Composer autoloading with the built-in `App\` fallback
 - Customer registration and staff approval
 - Customer, meter-reading and bill management
 - Bill calculation and payment status
 - AJAX search
-- Responsive shared UI and PHP syntax
+- Responsive shared UI, source-directory protection and PHP syntax
 
 ## Test cases
 
@@ -80,6 +82,10 @@ Each happy-path case is paired with at least one failure or security case.
 | 33 | Failure | Short password | Submit a password shorter than 8 characters | Registration returns a minimum-length error | Pass |
 | 34 | Failure | Password mismatch | Submit different password and confirmation values | Registration returns a confirmation-mismatch error | Pass |
 | 35 | Happy | Valid staff registration | Submit a staff account with valid username, email and matching passwords | `validate_registration_input()` returns no customer-field errors | Pass |
+| 36 | Happy | Existing URL compatibility | Open `/`, `/index.php`, `/login.php`, `/dashboard.php`, `/api/search.php` and the asset URLs | Every URL resolves through `public/index.php` with the same behavior and status as before the refactor | Pass |
+| 37 | Failure | Source-directory protection | Request `/config/config.php`, `/database/`, `/src/bootstrap.php`, `/tests/validation_test.php` and a course-notes file | Apache denies direct access with HTTP 403 | Pass |
+| 38 | Happy | Asset mapping | Request `/assets/css/style.css` and `/assets/js/search.js` | Files are served from `public/assets/` with HTTP 200 | Pass |
+| 39 | Happy | Optional autoloading | Run the validation suite with no `vendor/` directory | The built-in autoloader resolves `App\Controllers`, `App\Models`, `App\Services` and `App\Support` classes | Pass |
 
 ## Acceptance criteria
 
