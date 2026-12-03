@@ -7,6 +7,9 @@
 # Local course reference material (not part of the application)
 /notes for reference/
 
+# Generated demo recording and subtitle artifact
+/demo/
+
 # Runtime, temporary and test output
 *.log
 *.tmp
