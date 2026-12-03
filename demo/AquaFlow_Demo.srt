@@ -1,0 +1,169 @@
+1
+00:00:00,840 --> 00:00:04,405
+Welcome to AquaFlow, the Online Water Bill
+Management System.
+
+2
+00:00:05,065 --> 00:00:08,260
+This application helps a water utility manage
+customers,
+
+3
+00:00:08,290 --> 00:00:10,785
+meter readings, monthly bills, and payments
+
+4
+00:00:10,815 --> 00:00:12,168
+in one central place.
+
+5
+00:00:13,784 --> 00:00:17,029
+Instead of paper registers or spreadsheets,
+staff can record
+
+6
+00:00:17,059 --> 00:00:20,254
+water usage, generate bills automatically using
+the configured
+
+7
+00:00:20,284 --> 00:00:22,386
+tariff, and track payment status.
+
+8
+00:00:23,084 --> 00:00:25,304
+Customers can sign in to view only their own
+
+9
+00:00:25,334 --> 00:00:26,587
+bills and due dates.
+
+10
+00:00:28,192 --> 00:00:30,357
+The system has two main user roles.
+
+11
+00:00:31,042 --> 00:00:34,624
+Administrators manage operations and user
+accounts, while customers
+
+12
+00:00:34,654 --> 00:00:37,020
+view and follow their personal billing
+information.
+
+13
+00:00:38,592 --> 00:00:40,645
+Let us sign in as an administrator.
+
+14
+00:00:41,304 --> 00:00:43,874
+The dashboard gives a quick overview of
+customers,
+
+15
+00:00:43,904 --> 00:00:47,149
+readings, bills, and total revenue, with
+navigation
+
+16
+00:00:47,179 --> 00:00:48,607
+to each management area.
+
+17
+00:00:50,192 --> 00:00:53,225
+In the Customers area, the administrator can
+search,
+
+18
+00:00:53,255 --> 00:00:55,932
+add, update, or remove customer records.
+
+19
+00:00:56,617 --> 00:00:59,557
+Each customer has a unique meter number and
+address.
+
+20
+00:01:01,144 --> 00:01:04,039
+The Readings page records water usage for each
+customer and
+
+21
+00:01:04,069 --> 00:01:06,914
+date. These readings become the basis
+
+22
+00:01:06,944 --> 00:01:08,559
+for accurate monthly billing.
+
+23
+00:01:10,152 --> 00:01:13,105
+On the Bills page, staff generate a bill from a
+reading.
+
+24
+00:01:13,764 --> 00:01:16,747
+The amount is calculated from units used
+multiplied by the
+
+25
+00:01:16,777 --> 00:01:19,417
+tariff, and the payment status can be updated.
+
+26
+00:01:21,008 --> 00:01:23,953
+Administrators also manage user accounts and
+approve staff
+
+27
+00:01:23,983 --> 00:01:26,873
+signups, keeping access controlled and role
+based.
+
+28
+00:01:28,528 --> 00:01:30,505
+Now let us sign in as a customer.
+
+29
+00:01:31,191 --> 00:01:33,935
+Customers have a separate, restricted view and
+cannot
+
+30
+00:01:33,965 --> 00:01:35,881
+access other customers' records.
+
+31
+00:01:37,488 --> 00:01:40,070
+The customer dashboard shows the linked meter
+number,
+
+32
+00:01:40,100 --> 00:01:44,303
+billing history, usage, amount due, due date,
+and payment status.
+
+33
+00:01:45,000 --> 00:01:48,416
+Customers can review their own bills without
+visiting the office.
+
+34
+00:01:50,024 --> 00:01:54,094
+Authentication uses secure password hashes,
+sessions, and CSRF
+
+35
+00:01:54,124 --> 00:01:58,231
+protection. AquaFlow makes water billing faster,
+clearer, and
+
+36
+00:01:58,261 --> 00:02:00,939
+more accountable for administrators and
+customers.
+
+37
+00:02:01,636 --> 00:02:02,901
+Thank you for watching.
